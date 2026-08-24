@@ -1,0 +1,55 @@
+{
+  "info": {
+    "_postman_id": "91297ad1-faa6-492b-937a-74456eb27791",
+    "name": "impacta-lab-api",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "40255351"
+  },
+  "item": [
+    {
+      "name": "GET/products/1",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test(\"Status code is 200\", function () {",
+              "    pm.response.to.have.status(200);",
+              "});",
+              "pm.test(\"Product name is Bike\", function () {",
+              "    var jsonData = pm.response.json();",
+              "    pm.expect(jsonData.id).to.eql(\"1\");",
+              "});",
+              "pm.test(\"Response time is less than 200ms\", function () {",
+              "    pm.expect(pm.response.responseTime).to.be.below(200);",
+              "});"
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "https://6a8ccf6963f113bab0b87414.mockapi.io/api/v1A/products/1",
+          "protocol": "https",
+          "host": [
+            "6a8ccf6963f113bab0b87414",
+            "mockapi",
+            "io"
+          ],
+          "path": [
+            "api",
+            "v1A",
+            "products",
+            "1"
+          ]
+        }
+      },
+      "response": []
+    }
+  ]
+}
